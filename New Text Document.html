@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday Sneha 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffb6c1, #ffe6eb, #fff0f5);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      flex-direction: column;
+      text-align: center;
+      overflow-y: auto;
+      padding-top: 50px;
+      transition: background 1s ease;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.8);
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(255, 105, 180, 0.3);
+      max-width: 550px;
+      position: relative;
+      margin-bottom: 30px;
+      backdrop-filter: blur(10px);
+      animation: fadeIn 1s ease;
+    }
+
+    img.main-pic {
+      width: 60%;
+      border-radius: 15px;
+      margin-bottom: 15px;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 4px 20px rgba(255, 182, 193, 0.7);
+    }
+
+    p {
+      font-size: 17px;
+      line-height: 1.6;
+      color: #ff1a75;
+    }
+
+    .buttons { margin-top: 20px; }
+
+    button {
+      padding: 10px 22px;
+      margin: 0 10px;
+      border: none;
+      border-radius: 25px;
+      background: #ff4da6;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover { background: #ff1a8c; transform: scale(1.05); }
+
+    #birthday-title {
+      font-family: 'Pacifico', cursive;
+      font-size: 40px;
+      color: #ff1a8c;
+      text-shadow: 2px 2px 6px #fff;
+      margin-bottom: 10px;
+      animation: pulse 2s infinite alternate;
+    }
+
+    #music-btn {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      background: #ff4da6;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+    #music-btn:hover { background: #ff1a8c; transform: rotate(20deg); }
+
+    @keyframes pulse {
+      from { transform: scale(1); text-shadow: 0 0 10px #ff80bf; }
+      to { transform: scale(1.05); text-shadow: 0 0 25px #ff3385; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cake Section */
+    .cake-section { margin-top: 30px; }
+    .cake-text { font-size: 24px; color: #ff1a8c; margin-bottom: 30px; }
+    .cake {
+      position: relative;
+      width: 250px;
+      height: 200px;
+      margin: auto;
+      cursor: pointer;
+    }
+    .plate { width: 270px; height: 110px; position: absolute; bottom: -10px; left: -10px; background-color: #ccc; border-radius: 50%; }
+    .layer { position: absolute; width: 250px; height: 100px; border-radius: 50%; background: #553c13; }
+    .layer-top { top: 0; }
+    .layer-middle { top: 33px; }
+    .layer-bottom { top: 66px; }
+    .icing { position: absolute; top: 2px; left: 5px; width: 240px; height: 90px; border-radius: 50%; background: #f0e4d0; }
+    .drip { position: absolute; background: #f0e4d0; border-radius: 25px; }
+    .drip1 { top:53px; left:5px; width:40px; height:48px; transform: skewY(15deg); }
+    .drip2 { top:69px; left:181px; width:50px; height:60px; transform: skewY(-15deg); }
+    .drip3 { top:54px; left:90px; width:80px; height:60px; }
+    .candle { position: absolute; top:-20px; left:50%; width:16px; height:50px; background:#7B020B; border-radius:8px; margin-left:-8px; z-index:10; }
+    .flame { position:absolute; top:-34px; left:50%; margin-left:-7.5px; width:15px; height:35px; background:orange; border-radius: 50%; animation: flicker 1s infinite alternate; z-index:10; }
+
+    @keyframes flicker {
+      0%,100% { transform: skewX(5deg); box-shadow: 0 0 25px #ffa500; }
+      50% { transform: skewX(-5deg); box-shadow: 0 0 50px #ffcc00; }
+    }
+
+    .popup {
+      margin-top: 20px; 
+      background:#ffe6f2; 
+      padding:15px; 
+      border-radius:12px;
+      font-size:16px; 
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2); 
+      max-width:400px; 
+      margin-left:auto; 
+      margin-right:auto;
+      color:#ff1a8c;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <!-- Background Music -->
+  <audio id="bg-music" autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2023/08/31/audio_b52b4a7ebf.mp3?filename=soft-romantic-piano-174116.mp3" type="audio/mp3">
+  </audio>
+  <button id="music-btn">🎶</button>
+
+  <!-- First Page -->
+  <div class="card" id="first-card">
+    <h1 id="birthday-title">Happy Birthday Sneha 🎉</h1>
+    <p>💞 Sneha, tum meri duniya ho 💖<br>
+       Tumhari smile meri sabse badi khushi hai 🌸<br>
+       Aaj tumhara din hai, aur main chahta hoon har pal tumhe hasata rahu ✨<br>
+       Tum meri life ki sabse khoobsurat feeling ho 💫</p>
+    <div class="buttons"><button onclick="nextPage()">Next ➡</button></div>
+  </div>
+
+  <!-- Main Pages -->
+  <div class="card" id="main-card" style="display:none;">
+    <img id="page-img" class="main-pic" src="" alt="page image">
+    <p id="message"></p>
+    <div class="buttons">
+      <button onclick="prevPage()">⬅ Back</button>
+      <button id="next-btn" onclick="nextPage()">Next ➡</button>
+    </div>
+  </div>
+
+<script>
+  const music = document.getElementById("bg-music");
+  const musicBtn = document.getElementById("music-btn");
+  const nextBtn = document.getElementById("next-btn");
+  music.volume = 1.0;
+
+  document.addEventListener("click",()=>{ if(music.paused) music.play().catch(()=>{}); },{once:true});
+  musicBtn.addEventListener("click",()=>{ 
+    if(music.paused){ music.play(); musicBtn.textContent="🎶"; } 
+    else { music.pause(); musicBtn.textContent="🔇"; } 
+  });
+
+  const pages = [
+    {img:"IMG-20251028-WA0017.jpg", msg:"💕 Sneha, tum meri sabse khoobsurat adaat ho 💫<br>Jab tum muskuraati ho, lagta hai duniya ruk gayi ho 🌷<br>Har din sirf tumse baat karne ka wait rehta hai 💖"},
+    {img:"IMG-20251028-WA0020.jpg", msg:"🌸 Tum meri morning ki smile ho ☀<br>Tum bina sab kuch adhoora lagta hai 💞<br>Tum meri har dua, har khwahish mein ho ❤"},
+    {img:"IMG-20251028-WA0028.jpg", msg:"💌 Sneha, tum meri zindagi ka sabse pyaara hissa ho 💫<br>Tum meri peace bhi ho aur meri madness bhi 💕<br>Jab tak tum ho, sab perfect lagta hai 🌹"},
+    {img:"IMG-20251028-WA0021.jpg", msg:"✨ Tum meri khushiyon ka reason ho 💞<br>Har baar tumse baat karke dil light ho jaata hai 💖<br>Promise karta hoon hamesha tumhe smile karata rahunga 😘"},
+    {img:"IMG-20251028-WA0025.jpg", msg:"🎂 Happy Birthday My Queen ❤<br>Har saal tum aur zyada khubsurat banti ja rahi ho 🌸<br>Tum meri duniya ho, meri jaan ho 💕<br>Bas hamesha yahi raho, meri zindagi mein 💞"},
+    {img:"", msg:`
+      <div class="cake-section">
+        <div class="cake-text">🎂 Birthday Cake for My Love 🎂</div>
+        <div class="cake" onclick="blowCandle()">
+          <div class="plate"></div>
+          <div class="layer layer-bottom"></div>
+          <div class="layer layer-middle"></div>
+          <div class="layer layer-top"></div>
+          <div class="icing"></div>
+          <div class="drip drip1"></div>
+          <div class="drip drip2"></div>
+          <div class="drip drip3"></div>
+          <div class="candle">
+            <div class="flame" id="flame"></div>
+          </div>
+        </div>
+        <div id="popup" class="popup hidden">
+          💖 Happy Birthday My Love Sneha 💖<br>
+          Tum meri har dua ka sabse khoobsurat jawab ho 🌸<br>
+          Tum meri zindagi ki sabse precious feeling ho 💫<br>
+          I love you endlessly, Sneha ❤ — Kaush 💋
+        </div>
+      </div>`}
+  ];
+
+  let current = 0;
+  const firstCard = document.getElementById("first-card");
+  const mainCard = document.getElementById("main-card");
+  const pageImg = document.getElementById("page-img");
+  const message = document.getElementById("message");
+
+  function showPage(index){
+    mainCard.style.display="block"; 
+    firstCard.style.display="none";
+    if(pages[index].img){ pageImg.style.display="block"; pageImg.src=pages[index].img; } 
+    else { pageImg.style.display="none"; }
+    message.innerHTML = pages[index].msg;
+    confetti({ particleCount:(index===pages.length-1)?250:80, spread:70, origin:{y:0.6} });
+    if(index===pages.length-1){ nextBtn.style.display="none"; } 
+    else { nextBtn.style.display="inline-block"; }
+  }
+
+  function nextPage(){
+    if(firstCard.style.display!=="none"){ showPage(current); } 
+    else if(current<pages.length-1){ current++; showPage(current); } 
+  }
+
+  function prevPage(){
+    if(current>0){ current--; showPage(current); } 
+    else { mainCard.style.display="none"; firstCard.style.display="block"; } 
+  }
+
+  function blowCandle(){
+    document.getElementById("flame").classList.add("hidden");
+    document.getElementById("popup").classList.remove("hidden");
+  }
+</script>
+</body>
+</html>
